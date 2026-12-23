@@ -8,25 +8,23 @@
 
 ⚡ Python Projects
 
-⚡ C++ and Game Development
-
 ⚡ AI & Machine Learning
 
 ⚡ Virtual Reality
 
 ⚡ Blender 3D
 
-⚡ Learning Cybersecurity
+⚡ Learning Mobile Application Development
 
 ---
 
 ## 💻 Languages
 
-HTML • CSS • JavaScript • PHP • Python • Java • C++
+HTML • CSS • JavaScript • PHP • Python • 
 
 ## ⚙️ Tools
 
-Git • GitHub • VS Code • XAMPP • Blender
+Git • GitHub • VS Code • XAMPP • Blender • Photoshop
 
 ## 📚 Currently Learning
 
@@ -36,6 +34,7 @@ Git • GitHub • VS Code • XAMPP • Blender
 - AI
 - Machine Learning
 - WordPress
+- Blender
 
 🚀 Every project teaches me something new.
 
