@@ -86,14 +86,15 @@ function VisitPortfolio({ onOpenModels }) {
 
     return (
         <div id="view-portfolio-container" className="model-portfolio-cta">
-            <div id="all-web-logos">
-                <img loading="lazy" src="/blaunx-mark.png" alt="" />
-                <img src="/princesmartmobileslogo.png" alt="" />
-                <img loading="lazy" src="/blaunx-mark.png" alt="" />
-                <img src="/POS system.png" alt="" />
-                <img loading="lazy" src="/Transparent official hoodie.png" alt="" />
-                <img src="/logo7.png" alt="" />
-                <img loading="lazy" src="/offiCIAL website1_logo.png" alt="" />
+            <div className="model-portfolio-cta-icons">
+                <span>
+                    <FaCube aria-hidden="true" />
+                    <small>3D Art</small>
+                </span>
+                <span>
+                    <FaPalette aria-hidden="true" />
+                    <small>Graphic Design</small>
+                </span>
             </div>
             <p>View 3D art &amp; graphic design portfolio</p>
             <a href="#/3d-models" onClick={handleClick}>

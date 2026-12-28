@@ -39,6 +39,7 @@ function Footer() {
     ];
 
     const projectLinks = [
+        { name: 'Prince Tinashe Smartmobiles', url: 'https://princesmartmobiles.vercel.app/', desc: 'Phone Repairs & Diagnostics' },
         { name: 'Kostic POS', url: 'https://kostic.vercel.app/', desc: 'Smart POS System' },
         { name: 'Trackway App', url: 'https://trackwayapp.vercel.app/', desc: 'Route & Delivery Optimization' },
         { name: 'Pixel Pyre Tech', url: 'https://www.pixelpyre-tech.co.zw/', desc: 'Creative Tech Partner' },
@@ -184,7 +185,7 @@ function Footer() {
                 {/* Bottom Bar */}
                 <div id="footer-bottom-bar">
                     <div id="footer-copyright">
-                        © {new Date().getFullYear()} <span className="highlight-text">Promise Siafwiyo</span> (PrimeGotit). All rights reserved.
+                        © {new Date().getFullYear()} <span className="highlight-text">Blaunx</span> (Promise Siafwiyo AKA Primegotit). All rights reserved.
                     </div>
 
 

@@ -331,6 +331,29 @@
     background: linear-gradient(rgb(15, 15, 15), rgb(15, 15, 15));
 }
 
+.model-portfolio-cta-icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.model-portfolio-cta-icons span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgb(200, 200, 200);
+}
+
+.model-portfolio-cta-icons svg {
+    color: rgb(247, 99, 0);
+    font-size: 22px;
+}
+
+.model-portfolio-cta-icons small {
+    font-size: 12px;
+}
+
 .model-portfolio-cta p {
     color: rgb(200, 200, 200);
     margin: 0;
