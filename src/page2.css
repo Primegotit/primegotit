@@ -1,0 +1,282 @@
+/* ==========================================================================
+   PAGE 2 — TECHNICAL SKILLS
+   Modernised to match the 3D modelling / web-dev card aesthetic.
+   Fully responsive with clamp() scaling at all breakpoints.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PAGE WRAPPER
+   -------------------------------------------------------------------------- */
+#page2 {
+    min-height: 100vh;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.925);
+    padding: 0 0 60px 0;
+    box-sizing: border-box;
+    position: relative;
+}
+
+#bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION HEADING — matches page5, page3, contact headings
+   -------------------------------------------------------------------------- */
+#intro-heading {
+    font-size: clamp(22px, 2.5vw, 30px);
+    font-weight: 700;
+    text-align: center;
+    color: rgb(201, 201, 201);
+    padding: 40px 20px 10px 20px;
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   OUTER CENTERING CONTAINER
+   -------------------------------------------------------------------------- */
+#page2-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 100px);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   CARD GRID — wraps into 3→2→1 columns responsively
+   -------------------------------------------------------------------------- */
+#box-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 320px));
+    gap: 28px;
+    justify-content: center;
+    max-width: 1100px;
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   INDIVIDUAL SKILL CARD — matches .custom-model-box aesthetic
+   -------------------------------------------------------------------------- */
+.box {
+    width: 100%;
+    border-radius: 0px;
+    border: 2px solid transparent;
+    border-image: linear-gradient(to top, rgb(212, 212, 212), rgba(180, 180, 180, 0.3), transparent, transparent) 1;
+    box-shadow: -2px 19px 19px -19px rgba(255, 94, 0, 0.5);
+    background: linear-gradient(rgb(15, 15, 15), rgb(15, 15, 15));
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    padding: 0 0 20px 0;
+}
+
+.box:hover {
+    transform: translateY(-6px);
+    box-shadow: -2px 25px 25px -15px rgba(255, 94, 0, 0.7);
+}
+
+/* --------------------------------------------------------------------------
+   CARD IMAGE BANNER — scales with the card, fixed aspect ratio
+   -------------------------------------------------------------------------- */
+.box-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.box:hover .box-image {
+    transform: scale(1.04);
+}
+
+/* Per-box background images */
+.box:nth-of-type(1) .box-image {
+    background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0), rgba(0,0,0,0.97)), url(/graphicdesign1.jpg);
+    background-position: center; background-size: cover; background-repeat: no-repeat;
+}
+.box:nth-of-type(2) .box-image {
+    background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0), rgba(0,0,0,0.97)), url(/webdev4.jpg);
+    background-position: center; background-size: cover; background-repeat: no-repeat;
+}
+.box:nth-of-type(3) .box-image {
+    background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0), rgba(0,0,0,0.97)), url(/music.jpg);
+    background-position: center; background-size: cover; background-repeat: no-repeat;
+}
+.box:nth-of-type(4) .box-image {
+    background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0), rgba(0,0,0,0.97)), url(/animation1.jpg);
+    background-position: center; background-size: cover; background-repeat: no-repeat;
+}
+.box:nth-of-type(5) .box-image {
+    background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0), rgba(0,0,0,0.97)), url(/programming2.jpg);
+    background-position: center; background-size: cover; background-repeat: no-repeat;
+}
+.box:nth-of-type(6) .box-image {
+    background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0), rgba(0,0,0,0.97)), url(/3dartist1.jpg);
+    background-position: center; background-size: cover; background-repeat: no-repeat;
+}
+
+/* --------------------------------------------------------------------------
+   FAVOURITE ROLE BADGE (inside .box-image)
+   -------------------------------------------------------------------------- */
+#role-container {
+    display: flex;
+    background: linear-gradient(90deg, rgb(54, 54, 54), rgb(0, 0, 0));
+    width: fit-content;
+    padding: 4px 14px;
+    color: rgb(171, 171, 171);
+    justify-content: center;
+    align-items: center;
+    align-self: flex-end;
+    border-radius: 20px;
+    margin: auto auto 10px auto;
+    transition: all 0.3s ease;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#role-container h5 {
+    font-weight: 500;
+    font-size: clamp(11px, 1vw, 13px);
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   SKILL ICON — centred below the image banner
+   -------------------------------------------------------------------------- */
+.skills-logos2 {
+    color: rgb(247, 99, 0);
+    width: clamp(28px, 4vw, 38px);
+    height: clamp(28px, 4vw, 38px);
+    display: flex;
+    margin: 16px auto 8px auto;
+    border-radius: 50%;
+}
+
+/* --------------------------------------------------------------------------
+   SKILL NAME H3
+   -------------------------------------------------------------------------- */
+#box-container h3 {
+    text-align: center;
+    margin: 0 auto 14px auto;
+    font-size: clamp(16px, 2vw, 22px);
+    color: rgb(207, 207, 207);
+    font-weight: 600;
+    padding: 0 10px 10px 10px;
+    width: 85%;
+    border-bottom: 1px solid rgba(183, 183, 183, 0.4);
+    transition: transform 0.4s ease;
+}
+
+#box-container h3:hover {
+    transform: scale(1.04);
+}
+
+/* --------------------------------------------------------------------------
+   DESCRIPTION PARAGRAPH
+   -------------------------------------------------------------------------- */
+#box-container p {
+    text-align: center;
+    margin: 0 auto 16px auto;
+    width: 88%;
+    font-size: clamp(13px, 1.2vw, 15px);
+    font-weight: 300;
+    color: rgb(170, 170, 170);
+    line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   TECH PILL ROW
+   -------------------------------------------------------------------------- */
+.technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 90%;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.technologies h5 {
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: clamp(11px, 1vw, 13px);
+    color: rgb(194, 194, 194);
+    border: 1px solid rgb(106, 106, 106);
+    font-weight: 400;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.technologies h5:hover {
+    color: rgb(247, 99, 0);
+    border-color: rgb(247, 99, 0);
+}
+
+/* --------------------------------------------------------------------------
+   SCROLL ANIMATION — same style as original but cleaned up
+   -------------------------------------------------------------------------- */
+@keyframes box-anime {
+    0%   { opacity: 0; transform: translateY(60px); }
+    20%  { opacity: 0.5; transform: translateY(0); }
+    40%  { opacity: 1; transform: translateY(0); }
+    60%  { opacity: 1; transform: translateY(0); }
+    80%  { opacity: 0.5; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-60px); }
+}
+
+.box {
+    animation-name: box-anime;
+    animation-timing-function: linear;
+    animation-timeline: view();
+    animation-range: entry exit;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE — 2 columns at ≤900px
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    #box-container {
+        grid-template-columns: repeat(2, minmax(0, 340px));
+        gap: 22px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE — 1 column at ≤560px
+   -------------------------------------------------------------------------- */
+@media (max-width: 560px) {
+    #page2 {
+        padding-bottom: 40px;
+    }
+
+    #page2-container {
+        padding: 10px 12px;
+    }
+
+    #box-container {
+        grid-template-columns: minmax(0, 400px);
+        gap: 20px;
+    }
+
+    .box {
+        border-radius: 0px;
+    }
+}
