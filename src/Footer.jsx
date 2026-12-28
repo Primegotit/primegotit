@@ -71,13 +71,14 @@ function Footer() {
                     <div className="footer-col" id="footer-brand-col">
                         <div id="footer-brand-header">
                             <img 
-                                src="/primegotit logo green big 3.png" 
-                                alt="PrimeGotit Logo" 
+                                src="/blaunx-wordmark.png"
+                                alt="Blaunx"
                                 id="footer-brand-logo" 
+                                loading="lazy"
                             />
                             <div>
                                 <h3 id="footer-brand-name" className="gradient-text">Promise Siafwiyo</h3>
-                                <span id="footer-brand-tagline">Prime • PrimeGotit</span>
+                                <span id="footer-brand-tagline">Blaunx • Digital Portfolio</span>
                             </div>
                         </div>
 

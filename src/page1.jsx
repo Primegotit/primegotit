@@ -244,7 +244,7 @@ function Page1() {
                 
 
                 <nav>
-                    <a href="#page1" id='logo-section'><img src="/primegotit logo green big 3.png" alt="Prime Logo" /><h3>Prime</h3></a>
+                    <a href="#page1" id='logo-section'><img src="/blaunx-mark.png" alt="Blaunx logo" /><h3>Blaunx</h3></a>
 
                     <ul className={menuOpen ? 'nav-active' : ''}>
                         <li><a href="#page1" className='hover-link' onClick={() => setMenuOpen(false)}>Home</a></li>
@@ -297,10 +297,10 @@ function Page1() {
                                     {/* <a href="#" id='view-work-btn' >View my work <TiArrowRightThick style={{color: 'white', marginLeft: '10px', width: '35px', height: '35px'}}/></a> */}
                                     <a href="#" id='view-work-btn' >  
                                         <div id='about-logos-container'>
-                                            <img src="/primegotit logo green big 2.png" id='text-arrows' alt="primegotit logo" />
+                                            <img src="/blaunx-mark.png" id='text-arrows' alt="Blaunx logo" />
                                             <div id='logos-line'></div>
 
-                                            <img src="/primegotit logo green big 2.png" id='text-arrows' alt="" />
+                                            <img src="/blaunx-mark.png" id='text-arrows' alt="" />
 
                                         </div>
                                     </a>

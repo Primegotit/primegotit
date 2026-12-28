@@ -84,10 +84,10 @@ function VisitPortfolio({ onOpenWebsites }){
             <div id='view-portfolio-container'>
                 <div id='all-web-logos'>
 
-                    <img src="/primegotit logo green big 2.png" alt="" />
+                    <img src="/blaunx-mark.png" alt="" />
 
                     <img src="/trackway.png" alt="" />
-                    <img src="/primegotit logo green big 3.png" alt="" />
+                    <img src="/blaunx-mark.png" alt="" />
 
                     <img src="/POS system.png" alt="" />
 

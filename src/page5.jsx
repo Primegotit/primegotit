@@ -46,7 +46,7 @@ function ModelBox({ model, onOpenLightbox }) {
                 <div className="custom-model-heading-con1">
                     <h1>{model.name}</h1>
                     <div className="custom-model-heading-line"></div>
-                    <img loading="lazy" src="/primegotit logo green big 3.png" className="custom-my-logo-small" alt="" />
+                    <img loading="lazy" src="/blaunx-mark.png" className="custom-my-logo-small" alt="Blaunx logo" />
                 </div>
                 <br />
 
@@ -93,9 +93,9 @@ function VisitPortfolio({ onOpenModels }) {
     return (
         <div id="view-portfolio-container" className="model-portfolio-cta">
             <div id="all-web-logos">
-                <img loading="lazy" src="/primegotit logo green big 2.png" alt="" />
+                <img loading="lazy" src="/blaunx-mark.png" alt="" />
                 <img src="/trackway.png" alt="" />
-                <img loading="lazy" src="/primegotit logo green big 3.png" alt="" />
+                <img loading="lazy" src="/blaunx-mark.png" alt="" />
                 <img src="/POS system.png" alt="" />
                 <img loading="lazy" src="/Transparent official hoodie.png" alt="" />
                 <img src="/logo7.png" alt="" />

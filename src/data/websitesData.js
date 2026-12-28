@@ -48,7 +48,7 @@ export const WEBSITES_DATA = [
         year: "2026",
         category: "Web Application",
         image: "/nust-portal.png",
-        logo: "/primegotit logo green big 3.png",
+        logo: "/blaunx-mark.png",
         techStack: ["JavaScript", "HTML5", "CSS", "PHP", "Vercel"],
         liveUrl: "https://nustportal.vercel.app/",
         githubUrl: "https://github.com/Primegotit",

@@ -46,7 +46,7 @@ function ModelBox({ model, onOpenLightbox }) {
                 <div className="custom-model-heading-con1">
                     <h1>{model.name}</h1>
                     <div className="custom-model-heading-line"></div>
-                    <img src="/primegotit logo green big 3.png" className="custom-my-logo-small" alt="" />
+                    <img src="/blaunx-mark.png" className="custom-my-logo-small" alt="Blaunx logo" />
                 </div>
                 <br />
 
@@ -107,8 +107,8 @@ function ModelsPortfolio({ onBack }) {
             {/* Custom Top Navigation Bar */}
             <nav id="portfolio-custom-nav">
                 <a href="#page1" onClick={handleBack} id="logo-section">
-                    <img src="/primegotit logo green big 3.png" alt="Prime Logo" />
-                    <h3>Prime</h3>
+                    <img src="/blaunx-mark.png" alt="Blaunx logo" />
+                    <h3>Blaunx</h3>
                 </a>
 
                 <div className="portfolio-nav-actions">

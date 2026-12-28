@@ -45,7 +45,7 @@ function BeatCard({ beat, onOpenLightbox }) {
                 <div className="beat-card-heading-row">
                     <h1>{beat.title}</h1>
                     <div className="beat-card-heading-line"></div>
-                    <img src="/primegotit logo green big 3.png" className="beat-card-logo-small" alt="" />
+                    <img src="/blaunx-mark.png" className="beat-card-logo-small" alt="Blaunx logo" />
                 </div>
                 <br />
 

@@ -93,8 +93,8 @@ function WebsitesPortfolio({ onBack }) {
             {/* Custom Navbar matching original site */}
             <nav id="portfolio-custom-nav">
                 <a href="#page1" onClick={handleBack} id="logo-section">
-                    <img src="/primegotit logo green big 3.png" alt="Prime Logo" />
-                    <h3>Prime</h3>
+                    <img src="/blaunx-mark.png" alt="Blaunx logo" />
+                    <h3>Blaunx</h3>
                 </a>
 
                 <div className="portfolio-nav-actions">

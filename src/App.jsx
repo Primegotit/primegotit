@@ -13,6 +13,25 @@ import WebsitesPortfolio from './WebsitesPortfolio.jsx';
 import ModelsPortfolio from './ModelsPortfolio.jsx';
 import MusicPortfolio from './MusicPortfolio.jsx';
 
+const pageMetadata = {
+  home: {
+    title: 'Blaunx | Promise Siafwiyo - Web Developer & 3D Artist',
+    description: 'Explore the portfolio of Promise Siafwiyo (Blaunx), featuring web development, programming, 3D modelling, animation, and digital creativity.',
+  },
+  websites: {
+    title: 'Web Development & Programming Portfolio | Blaunx',
+    description: 'Explore web applications and programming projects by Promise Siafwiyo, including responsive websites, software, and digital tools.',
+  },
+  models: {
+    title: '3D Modelling & CGI Portfolio | Blaunx',
+    description: 'Explore 3D modelling and CGI artwork by Promise Siafwiyo, including digital renders, creative models, and visual projects.',
+  },
+  music: {
+    title: 'Music Production Portfolio | Blaunx',
+    description: 'Listen to music and production work by Promise Siafwiyo, including original beats, tracks, and creative audio projects.',
+  },
+};
+
 function App() {
   const getInitialRoute = () => {
     const hash = window.location.hash;
@@ -23,6 +42,36 @@ function App() {
   };
 
   const [currentRoute, setCurrentRoute] = useState(getInitialRoute);
+
+  useEffect(() => {
+    const metadata = pageMetadata[currentRoute];
+    document.title = metadata.title;
+
+    const description = document.querySelector('meta[name="description"]');
+    if (description) {
+      description.setAttribute('content', metadata.description);
+    }
+
+    const socialTitle = document.querySelector('meta[property="og:title"]');
+    if (socialTitle) {
+      socialTitle.setAttribute('content', metadata.title);
+    }
+
+    const socialDescription = document.querySelector('meta[property="og:description"]');
+    if (socialDescription) {
+      socialDescription.setAttribute('content', metadata.description);
+    }
+
+    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twitterTitle) {
+      twitterTitle.setAttribute('content', metadata.title);
+    }
+
+    const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+    if (twitterDescription) {
+      twitterDescription.setAttribute('content', metadata.description);
+    }
+  }, [currentRoute]);
 
   useEffect(() => {
     const handleHashChange = () => {

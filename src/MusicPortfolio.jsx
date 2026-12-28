@@ -46,7 +46,7 @@ function BeatCard({ beat, onOpenLightbox }) {
                 <div className="mp-beat-heading-row">
                     <h1>{beat.title}</h1>
                     <div className="mp-beat-heading-line"></div>
-                    <img src="/primegotit logo green big 3.png" className="mp-beat-logo-small" alt="" />
+                    <img src="/blaunx-mark.png" className="mp-beat-logo-small" alt="Blaunx logo" />
                 </div>
                 <br />
 
@@ -111,8 +111,8 @@ function MusicPortfolio({ onBack }) {
             {/* Top Navigation — matches ModelsPortfolio nav */}
             <nav id="mp-custom-nav">
                 <a href="#page1" onClick={handleBack} id="mp-logo-section">
-                    <img src="/primegotit logo green big 3.png" alt="Prime Logo" />
-                    <h3>Prime</h3>
+                    <img src="/blaunx-mark.png" alt="Blaunx logo" />
+                    <h3>Blaunx</h3>
                 </a>
 
                 <div className="mp-nav-actions">
