@@ -61,6 +61,81 @@ export const ARTWORK_DETAILS = {
         category: 'Graphic Design',
         description: 'Graphic design work exploring typography, color, and layout.',
     },
+
+
+    // 3D Art (placed in src/assets/artworks/3d/)
+    '3d/artboard-1.png': {
+        title: 'Artboard 1',
+        creation_date: '2026',
+        artwork_type: '3D Art',
+        category: '3D Artwork',
+        description: 'Red-lit atmospheric 3D figure composition.',
+    },
+
+    '3d/he-is-our-refuge.png': {
+        title: 'He Is Our Refuge',
+        creation_date: '2026',
+        artwork_type: '3D Art',
+        category: 'Environment Art',
+        description: 'Illuminated doorway scene set against dark architecture.',
+    },
+    '3d/he-will-never-leave-you.png': {
+        title: 'He Will Never Leave You',
+        creation_date: '2026',
+        artwork_type: '3D Art',
+        category: 'Environment Art',
+        description: 'Forest scene with warm highlights contrasting dense shadows.',
+    },
+    '3d/leap-in-the-opposite-direction.png': {
+        title: 'Leap in the Opposite Direction',
+        creation_date: '2026',
+        artwork_type: '3D Art',
+        category: '3D Artwork',
+        description: 'Vertical composition with cool blue volumetric lighting.',
+    },
+    '3d/lost-final-2.png': {
+        title: 'Lost',
+        creation_date: '2026',
+        artwork_type: '3D Art',
+        category: 'Environment Art',
+        description: 'Lighthouse and coastal scene with glowing green accents.',
+    },
+    '3d/missed-car.png': {
+        title: 'Missed Car',
+        creation_date: '2026',
+        artwork_type: '3D Art',
+        category: 'Environment Art',
+        description: 'Nighttime street/garage composition with low-key lighting.',
+    },
+    '3d/moonlight.png': {
+        title: 'Moonlight',
+        creation_date: '2026',
+        artwork_type: '3D Art',
+        category: '3D Artwork',
+        description: 'Reflective blue lunar composition.',
+    },
+    '3d/noone-cares-official.png': {
+        title: 'Noone Cares',
+        creation_date: '2026',
+        artwork_type: '3D Art',
+        category: '3D Artwork',
+        description: 'Dramatic cloud and coastal horizon render.',
+    },
+    '3d/noone-left-2.png': {
+        title: 'Noone Left',
+        creation_date: '2026',
+        artwork_type: '3D Art',
+        category: 'Environment Art',
+        description: 'Landscape render with dark silhouette elements.',
+    },
+    '3d/running-from-the-past.png': {
+        title: 'Running from the Past',
+        creation_date: '2026',
+        artwork_type: '3D Art',
+        category: '3D Artwork',
+        description: 'Symmetrical framed composition with glowing lower highlights.',
+    },
+  
 };
 
 const uploadedImageUrls = import.meta.glob(
