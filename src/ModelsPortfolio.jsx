@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import './ModelsPortfolio.css';
 import './page5.css';
-import { ARTWORKS, ARTWORK_TYPES } from './data/artworkDetails.js';
-import { FaYoutube, FaEye, FaTimes, FaExpand, FaCube, FaPalette, FaArrowLeft } from 'react-icons/fa';
+import { ARTWORK_GROUPS, ARTWORK_TYPES } from './data/artworkDetails.js';
+import { FaYoutube, FaEye, FaTimes, FaExpand, FaCube, FaPalette, FaArrowLeft, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 function ModelBox({ model, onOpenLightbox }) {
     const CategoryIcon = model.artwork_type === 'Graphic Design' ? FaPalette : FaCube;
@@ -79,11 +79,14 @@ function ModelBox({ model, onOpenLightbox }) {
 
 function ModelsPortfolio({ onBack }) {
     const [lightboxModel, setLightboxModel] = useState(null);
+    const [activeVariantIndex, setActiveVariantIndex] = useState(0);
     const [lightboxZoom, setLightboxZoom] = useState(1);
+    const [isPanning, setIsPanning] = useState(false);
+    const panStart = useRef(null);
     const [activeType, setActiveType] = useState('All');
     const filteredArtworks = activeType === 'All'
-        ? ARTWORKS
-        : ARTWORKS.filter((artwork) => artwork.artwork_type === activeType);
+        ? ARTWORK_GROUPS
+        : ARTWORK_GROUPS.filter((artwork) => artwork.artwork_type === activeType);
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -98,14 +101,71 @@ function ModelsPortfolio({ onBack }) {
     };
 
     const openLightbox = (model) => {
+        setActiveVariantIndex(0);
         setLightboxZoom(1);
+        panStart.current = null;
+        setIsPanning(false);
         setLightboxModel(model);
     };
 
     const closeLightbox = () => {
         setLightboxModel(null);
+        setActiveVariantIndex(0);
         setLightboxZoom(1);
+        panStart.current = null;
+        setIsPanning(false);
     };
+
+    const showVariant = (index) => {
+        setActiveVariantIndex(index);
+        setLightboxZoom(1);
+        panStart.current = null;
+        setIsPanning(false);
+    };
+
+    const handleImagePointerDown = (event) => {
+        if (lightboxZoom <= 1 || event.button !== 0) {
+            return;
+        }
+
+        const wrapper = event.currentTarget;
+        panStart.current = {
+            pointerId: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+            scrollLeft: wrapper.scrollLeft,
+            scrollTop: wrapper.scrollTop,
+        };
+        wrapper.setPointerCapture(event.pointerId);
+        setIsPanning(true);
+        event.preventDefault();
+    };
+
+    const handleImagePointerMove = (event) => {
+        const start = panStart.current;
+        if (!start || start.pointerId !== event.pointerId) {
+            return;
+        }
+
+        const wrapper = event.currentTarget;
+        wrapper.scrollLeft = start.scrollLeft - (event.clientX - start.x);
+        wrapper.scrollTop = start.scrollTop - (event.clientY - start.y);
+    };
+
+    const handleImagePointerEnd = (event) => {
+        const start = panStart.current;
+        if (!start || start.pointerId !== event.pointerId) {
+            return;
+        }
+
+        panStart.current = null;
+        setIsPanning(false);
+    };
+
+    const lightboxVariants = lightboxModel ? lightboxModel.variants : [];
+    const activeLightboxArtwork = lightboxModel
+        ? lightboxVariants[activeVariantIndex] || lightboxModel
+        : null;
 
     return (
         <div id="models-portfolio-page">
@@ -179,7 +239,7 @@ function ModelsPortfolio({ onBack }) {
             {lightboxModel && (
                 <div className="model-lightbox-overlay" onClick={closeLightbox}>
                     <div 
-                        className="model-lightbox-content" 
+                        className="model-lightbox-content"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <button 
@@ -222,21 +282,43 @@ function ModelsPortfolio({ onBack }) {
                             </button>
                         </div>
 
-                        <div className="model-lightbox-img-wrapper">
+                        {lightboxVariants.length > 1 && (
+                            <>
+                                <button
+                                    type="button"
+                                    className="model-lightbox-nav-btn model-lightbox-prev-btn"
+                                    onClick={() => showVariant((activeVariantIndex - 1 + lightboxVariants.length) % lightboxVariants.length)}
+                                    aria-label="Previous image"
+                                >
+                                    <FaChevronLeft />
+                                </button>
+                                <button
+                                    type="button"
+                                    className="model-lightbox-nav-btn model-lightbox-next-btn"
+                                    onClick={() => showVariant((activeVariantIndex + 1) % lightboxVariants.length)}
+                                    aria-label="Next image"
+                                >
+                                    <FaChevronRight />
+                                </button>
+                            </>
+                        )}
+
+                        <div
+                            key={activeVariantIndex}
+                            className={`model-lightbox-img-wrapper${lightboxZoom > 1 ? ' model-lightbox-img-wrapper-zoomed' : ''}${isPanning ? ' model-lightbox-img-wrapper-panning' : ''}`}
+                            onPointerDown={handleImagePointerDown}
+                            onPointerMove={handleImagePointerMove}
+                            onPointerUp={handleImagePointerEnd}
+                            onPointerCancel={handleImagePointerEnd}
+                            onLostPointerCapture={handleImagePointerEnd}
+                        >
                             <img 
-                                src={lightboxModel.image_src} 
+                                src={activeLightboxArtwork.image_src}
                                 alt={lightboxModel.name} 
                                 className="model-lightbox-img" 
                                 style={{ transform: `scale(${lightboxZoom})` }}
+                                draggable={false}
                             />
-                        </div>
-
-                        <div className="model-lightbox-caption">
-                            <div className="lightbox-title-row">
-                                <h2>{lightboxModel.name}</h2>
-                                {lightboxModel.creation_date && <span className="lightbox-date">{lightboxModel.creation_date}</span>}
-                            </div>
-                            {lightboxModel.description && <p>{lightboxModel.description}</p>}
                         </div>
                     </div>
                 </div>

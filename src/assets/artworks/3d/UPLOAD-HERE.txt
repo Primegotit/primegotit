@@ -1,2 +1,3 @@
 Drop Blender render images (.png, .jpg, .jpeg, or .webp) into this folder.
 Then add its details to src/data/artworkDetails.js. Rebuild and deploy to publish it.
+To group alternate images in one gallery card, use a shared base name with a suffix such as 1, 2, final, official, alt, or v2 (for example: lost.png, lost 1.png, lost official.png). Open the card and use Previous/Next to browse its images.

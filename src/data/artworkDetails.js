@@ -162,4 +162,65 @@ const existingArtworks = Object.entries(ARTWORK_DETAILS)
     }));
 
 export const ARTWORKS = [...existingArtworks, ...uploadedArtworks];
+
+const artworkVariantSuffixPattern = /[\s_-]+(?:\d+|offi+cial|final|alternate|alt|version|v\d+)$/i;
+
+const stripArtworkVariantSuffixes = (value) => {
+    let baseName = value.trim();
+    let previousName;
+
+    do {
+        previousName = baseName;
+        baseName = baseName.replace(artworkVariantSuffixPattern, '').trim();
+    } while (baseName && baseName !== previousName);
+
+    return baseName;
+};
+
+const getArtworkFileStem = (artwork) => (artwork.id || artwork.image_src)
+    .split('/')
+    .pop()
+    .replace(/\.[^.]+$/, '');
+
+export const groupArtworkVariants = (artworks) => {
+    const artworkGroups = new Map();
+
+    artworks.forEach((artwork) => {
+        const fileStem = getArtworkFileStem(artwork);
+        const baseStem = stripArtworkVariantSuffixes(fileStem) || fileStem;
+        const groupId = `${artwork.artwork_type}:${normalizeArtworkFilename(baseStem)}`;
+        const variants = artworkGroups.get(groupId) || [];
+        variants.push(artwork);
+        artworkGroups.set(groupId, variants);
+    });
+
+    return Array.from(artworkGroups, ([groupId, variants]) => {
+        const baseStem = stripArtworkVariantSuffixes(getArtworkFileStem(variants[0]));
+        const getVariantOrder = (artwork) => {
+            const fileStem = getArtworkFileStem(artwork);
+            if (normalizeArtworkFilename(fileStem) === normalizeArtworkFilename(baseStem)) {
+                return 0;
+            }
+
+            const suffix = fileStem.slice(baseStem.length).replace(/^[\s_-]+/, '');
+            const number = suffix.match(/^(?:v)?(\d+)/i);
+            return number ? Number(number[1]) : Number.MAX_SAFE_INTEGER;
+        };
+        const sortedVariants = [...variants].sort((first, second) => {
+            const orderDifference = getVariantOrder(first) - getVariantOrder(second);
+            return orderDifference || first.id.localeCompare(second.id);
+        });
+        const primaryArtwork = sortedVariants[0];
+
+        return {
+            ...primaryArtwork,
+            id: groupId,
+            name: stripArtworkVariantSuffixes(primaryArtwork.name),
+            variants: sortedVariants,
+        };
+    });
+};
+
+export const ARTWORK_GROUPS = groupArtworkVariants(ARTWORKS);
+
 export const ARTWORK_TYPES = ['All', '3D Art', 'Graphic Design'];
