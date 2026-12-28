@@ -11,6 +11,18 @@
 
 export const WEBSITES_DATA = [
     {
+        id: "prince-tinashe-smartmobiles",
+        title: "Prince Tinashe Smartmobiles",
+        slogan: "Built for repairs, designed for speed.",
+        description: "Prince Tinashe Smartmobiles is a phone repair shop run by two brothers at Cherutombo shops in Marondera, Zimbabwe. From LCD screen replacements to diagnostics, batteries, charging ports, protectors, and software fixes, it gives you upfront quotes and same-day turnarounds without the clutter. Open daily 08:00–18:00 (0773 125 733 / WhatsApp).",
+        year: "2026",
+        category: "Business Website",
+        image: "/princesmartmobiles.png",
+        logo: "/princesmartmobileslogo.png",
+        liveUrl: "https://princesmartmobiles.vercel.app/",
+        techStack: []
+    },
+    {
         id: "trackway",
         title: "Trackway App",
         slogan: "Where algorithms meet the road.",

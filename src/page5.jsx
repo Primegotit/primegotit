@@ -17,16 +17,17 @@ function ModelBox({ model, onOpenLightbox }) {
                 <img loading="lazy" 
                     src={model.image_src} 
                     alt={model.name} 
-                    className={`custom-model-banner-img ${model.artwork_type === 'Graphic Design' ? 'artwork-image-contain' : ''}`}
+                    className="custom-model-banner-img"
                 />
                 
                 <div className="custom-model-overlay-gradient"></div>
 
                 <div className="custom-model-image-top">
-                    {model.category && (
+                    {(model.artwork_type || model.category) && (
                         <span className="custom-model-category-tag">
                         <CategoryIcon style={{ marginRight: '4px', fontSize: '10px' }} />
-                            {model.category}
+                            {model.artwork_type}
+                            {model.category && model.category !== model.artwork_type && ` · ${model.category}`}
                         </span>
                     )}
                     <span className="custom-model-expand-hint">
@@ -87,7 +88,7 @@ function VisitPortfolio({ onOpenModels }) {
         <div id="view-portfolio-container" className="model-portfolio-cta">
             <div id="all-web-logos">
                 <img loading="lazy" src="/blaunx-mark.png" alt="" />
-                <img src="/trackway.png" alt="" />
+                <img src="/princesmartmobileslogo.png" alt="" />
                 <img loading="lazy" src="/blaunx-mark.png" alt="" />
                 <img src="/POS system.png" alt="" />
                 <img loading="lazy" src="/Transparent official hoodie.png" alt="" />
@@ -104,6 +105,7 @@ function VisitPortfolio({ onOpenModels }) {
 
 function Page5({ onOpenModels }) {
     const [lightboxModel, setLightboxModel] = useState(null);
+    const [lightboxZoom, setLightboxZoom] = useState(1);
     const featured3D = ARTWORKS.filter((artwork) => artwork.artwork_type === '3D Art').slice(0, 2);
     const featuredGraphicDesign = ARTWORKS.filter((artwork) => artwork.artwork_type === 'Graphic Design').slice(0, 2);
     const featuredModels = [
@@ -113,6 +115,16 @@ function Page5({ onOpenModels }) {
             .filter((artwork) => artwork.artwork_type === '3D Art' && !featured3D.includes(artwork))
             .slice(0, Math.max(0, 4 - featured3D.length - featuredGraphicDesign.length)),
     ];
+
+    const openLightbox = (model) => {
+        setLightboxZoom(1);
+        setLightboxModel(model);
+    };
+
+    const closeLightbox = () => {
+        setLightboxModel(null);
+        setLightboxZoom(1);
+    };
 
     return (
         <>
@@ -136,7 +148,7 @@ function Page5({ onOpenModels }) {
                                 <ModelBox 
                                     key={model.id} 
                                     model={model} 
-                                    onOpenLightbox={(m) => setLightboxModel(m)} 
+                                    onOpenLightbox={openLightbox}
                                 />
                             ))}
                         </div>
@@ -148,31 +160,64 @@ function Page5({ onOpenModels }) {
 
             {/* Modern High-Res Lightbox Modal with Smooth Scale-In Animation */}
             {lightboxModel && (
-                <div className="model-lightbox-overlay" onClick={() => setLightboxModel(null)}>
+                <div className="model-lightbox-overlay" onClick={closeLightbox}>
                     <div 
                         className="model-lightbox-content" 
                         onClick={(e) => e.stopPropagation()}
                     >
                         <button 
                             className="model-lightbox-close-btn"
-                            onClick={() => setLightboxModel(null)}
+                            onClick={closeLightbox}
                             aria-label="Close Preview"
                         >
                             <FaTimes />
                         </button>
+
+                        <div className="model-lightbox-zoom-controls" role="group" aria-label="Image zoom controls">
+                            <button
+                                type="button"
+                                className="model-lightbox-zoom-btn"
+                                onClick={() => setLightboxZoom((zoom) => Math.max(1, zoom - 0.25))}
+                                disabled={lightboxZoom <= 1}
+                                aria-label="Zoom out"
+                            >
+                                -
+                            </button>
+                            <output className="model-lightbox-zoom-level" aria-live="polite">
+                                {Math.round(lightboxZoom * 100)}%
+                            </output>
+                            <button
+                                type="button"
+                                className="model-lightbox-zoom-btn"
+                                onClick={() => setLightboxZoom((zoom) => Math.min(4, zoom + 0.25))}
+                                disabled={lightboxZoom >= 4}
+                                aria-label="Zoom in"
+                            >
+                                +
+                            </button>
+                            <button
+                                type="button"
+                                className="model-lightbox-zoom-reset"
+                                onClick={() => setLightboxZoom(1)}
+                                disabled={lightboxZoom === 1}
+                            >
+                                Reset
+                            </button>
+                        </div>
 
                         <div className="model-lightbox-img-wrapper">
                             <img 
                                 src={lightboxModel.image_src} 
                                 alt={lightboxModel.name} 
                                 className="model-lightbox-img" 
+                                style={{ transform: `scale(${lightboxZoom})` }}
                             />
                         </div>
 
                         <div className="model-lightbox-caption">
                             <div className="lightbox-title-row">
                                 <h2>{lightboxModel.name}</h2>
-                                <span className="lightbox-date">{lightboxModel.creation_date}</span>
+                                {lightboxModel.creation_date && <span className="lightbox-date">{lightboxModel.creation_date}</span>}
                             </div>
                             {lightboxModel.description && <p>{lightboxModel.description}</p>}
                         </div>

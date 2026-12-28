@@ -18,16 +18,17 @@ function ModelBox({ model, onOpenLightbox }) {
                 <img 
                     src={model.image_src} 
                     alt={model.name} 
-                    className={`custom-model-banner-img ${model.artwork_type === 'Graphic Design' ? 'artwork-image-contain' : ''}`}
+                    className="custom-model-banner-img"
                 />
                 
                 <div className="custom-model-overlay-gradient"></div>
 
                 <div className="custom-model-image-top">
-                    {model.category && (
+                    {(model.artwork_type || model.category) && (
                         <span className="custom-model-category-tag">
                         <CategoryIcon style={{ marginRight: '4px', fontSize: '10px' }} />
-                            {model.category}
+                            {model.artwork_type}
+                            {model.category && model.category !== model.artwork_type && ` · ${model.category}`}
                         </span>
                     )}
                     <span className="custom-model-expand-hint">
@@ -78,6 +79,7 @@ function ModelBox({ model, onOpenLightbox }) {
 
 function ModelsPortfolio({ onBack }) {
     const [lightboxModel, setLightboxModel] = useState(null);
+    const [lightboxZoom, setLightboxZoom] = useState(1);
     const [activeType, setActiveType] = useState('All');
     const filteredArtworks = activeType === 'All'
         ? ARTWORKS
@@ -93,6 +95,16 @@ function ModelsPortfolio({ onBack }) {
         } else {
             window.location.hash = '#page5';
         }
+    };
+
+    const openLightbox = (model) => {
+        setLightboxZoom(1);
+        setLightboxModel(model);
+    };
+
+    const closeLightbox = () => {
+        setLightboxModel(null);
+        setLightboxZoom(1);
     };
 
     return (
@@ -147,7 +159,7 @@ function ModelsPortfolio({ onBack }) {
                                 <ModelBox 
                                     key={model.id} 
                                     model={model} 
-                                    onOpenLightbox={(m) => setLightboxModel(m)} 
+                                    onOpenLightbox={openLightbox}
                                 />
                             ))}
                         </div>
@@ -165,31 +177,64 @@ function ModelsPortfolio({ onBack }) {
 
             {/* Modern High-Res Lightbox Modal with Zoom/Fade Animations */}
             {lightboxModel && (
-                <div className="model-lightbox-overlay" onClick={() => setLightboxModel(null)}>
+                <div className="model-lightbox-overlay" onClick={closeLightbox}>
                     <div 
                         className="model-lightbox-content" 
                         onClick={(e) => e.stopPropagation()}
                     >
                         <button 
                             className="model-lightbox-close-btn"
-                            onClick={() => setLightboxModel(null)}
+                            onClick={closeLightbox}
                             aria-label="Close Preview"
                         >
                             <FaTimes />
                         </button>
+
+                        <div className="model-lightbox-zoom-controls" role="group" aria-label="Image zoom controls">
+                            <button
+                                type="button"
+                                className="model-lightbox-zoom-btn"
+                                onClick={() => setLightboxZoom((zoom) => Math.max(1, zoom - 0.25))}
+                                disabled={lightboxZoom <= 1}
+                                aria-label="Zoom out"
+                            >
+                                -
+                            </button>
+                            <output className="model-lightbox-zoom-level" aria-live="polite">
+                                {Math.round(lightboxZoom * 100)}%
+                            </output>
+                            <button
+                                type="button"
+                                className="model-lightbox-zoom-btn"
+                                onClick={() => setLightboxZoom((zoom) => Math.min(4, zoom + 0.25))}
+                                disabled={lightboxZoom >= 4}
+                                aria-label="Zoom in"
+                            >
+                                +
+                            </button>
+                            <button
+                                type="button"
+                                className="model-lightbox-zoom-reset"
+                                onClick={() => setLightboxZoom(1)}
+                                disabled={lightboxZoom === 1}
+                            >
+                                Reset
+                            </button>
+                        </div>
 
                         <div className="model-lightbox-img-wrapper">
                             <img 
                                 src={lightboxModel.image_src} 
                                 alt={lightboxModel.name} 
                                 className="model-lightbox-img" 
+                                style={{ transform: `scale(${lightboxZoom})` }}
                             />
                         </div>
 
                         <div className="model-lightbox-caption">
                             <div className="lightbox-title-row">
                                 <h2>{lightboxModel.name}</h2>
-                                <span className="lightbox-date">{lightboxModel.creation_date}</span>
+                                {lightboxModel.creation_date && <span className="lightbox-date">{lightboxModel.creation_date}</span>}
                             </div>
                             {lightboxModel.description && <p>{lightboxModel.description}</p>}
                         </div>

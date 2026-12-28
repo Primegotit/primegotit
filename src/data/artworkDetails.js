@@ -55,84 +55,64 @@ export const ARTWORK_DETAILS = {
         description: 'Large-scale urban environment featuring towering skyscrapers, flying conduits, and glowing billboard advertisements.',
         video_url: 'https://youtube.com/shorts/bLof_CE92hw?si=8EluIHKXcBj4dTrL',
     },
-    '/graphicdesign1.jpg': {
-        title: 'Graphic Design Showcase',
-        artwork_type: 'Graphic Design',
-        category: 'Graphic Design',
-        description: 'Graphic design work exploring typography, color, and layout.',
+
+    '3d/nowhere 2.png': {
+        title: 'Nowhere',
+        creation_date: '2026',
+        artwork_type: '3D Art',
+        category: 'Environment Art',
+        description: 'A nighttime urban courtyard render with the Blaunx wordmark, warm window lights, and a star-filled sky.',
     },
 
 
     // 3D Art (placed in src/assets/artworks/3d/)
-    '3d/artboard-1.png': {
-        title: 'Artboard 1',
-        creation_date: '2026',
-        artwork_type: '3D Art',
-        category: '3D Artwork',
-        description: 'Red-lit atmospheric 3D figure composition.',
-    },
-
     '3d/he-is-our-refuge.png': {
         title: 'He Is Our Refuge',
         creation_date: '2026',
-        artwork_type: '3D Art',
-        category: 'Environment Art',
+        artwork_type: 'Graphic Design',
+        category: 'Graphic Design',
         description: 'Illuminated doorway scene set against dark architecture.',
-    },
-    '3d/he-will-never-leave-you.png': {
-        title: 'He Will Never Leave You',
-        creation_date: '2026',
-        artwork_type: '3D Art',
-        category: 'Environment Art',
-        description: 'Forest scene with warm highlights contrasting dense shadows.',
-    },
-    '3d/leap-in-the-opposite-direction.png': {
-        title: 'Leap in the Opposite Direction',
-        creation_date: '2026',
-        artwork_type: '3D Art',
-        category: '3D Artwork',
-        description: 'Vertical composition with cool blue volumetric lighting.',
     },
     '3d/lost-final-2.png': {
         title: 'Lost',
         creation_date: '2026',
-        artwork_type: '3D Art',
-        category: 'Environment Art',
+        artwork_type: 'Graphic Design',
+        category: 'Graphic Design',
         description: 'Lighthouse and coastal scene with glowing green accents.',
     },
     '3d/missed-car.png': {
         title: 'Missed Car',
         creation_date: '2026',
-        artwork_type: '3D Art',
-        category: 'Environment Art',
+        artwork_type: 'Graphic Design',
+        category: 'Graphic Design',
         description: 'Nighttime street/garage composition with low-key lighting.',
     },
     '3d/moonlight.png': {
         title: 'Moonlight',
         creation_date: '2026',
-        artwork_type: '3D Art',
-        category: '3D Artwork',
+        artwork_type: 'Graphic Design',
+        category: 'Graphic Design',
         description: 'Reflective blue lunar composition.',
     },
     '3d/noone-cares-official.png': {
         title: 'Noone Cares',
         creation_date: '2026',
-        artwork_type: '3D Art',
-        category: '3D Artwork',
+        artwork_type: 'Graphic Design',
+        category: 'Graphic Design',
         description: 'Dramatic cloud and coastal horizon render.',
     },
     '3d/noone-left-2.png': {
         title: 'Noone Left',
         creation_date: '2026',
-        artwork_type: '3D Art',
-        category: 'Environment Art',
+        artwork_type: 'Graphic Design',
+        category: 'Graphic Design',
         description: 'Landscape render with dark silhouette elements.',
     },
     '3d/running-from-the-past.png': {
         title: 'Running from the Past',
         creation_date: '2026',
-        artwork_type: '3D Art',
-        category: '3D Artwork',
+        artwork_type: 'Graphic Design',
+        category: 'Graphic Design',
         description: 'Symmetrical framed composition with glowing lower highlights.',
     },
   
@@ -143,11 +123,22 @@ const uploadedImageUrls = import.meta.glob(
     { eager: true, query: '?url', import: 'default' }
 );
 
+const normalizeArtworkFilename = (path) => path
+    .split('/')
+    .pop()
+    .replace(/\.[^.]+$/, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+
 const uploadedArtworks = Object.entries(uploadedImageUrls).map(([sourcePath, imageSrc]) => {
     const relativePath = sourcePath.replace('../assets/artworks/', '');
     const fileName = relativePath.split('/').pop() || 'untitled-artwork';
-    const artworkType = relativePath.startsWith('graphic-design/') ? 'Graphic Design' : '3D Art';
-    const details = ARTWORK_DETAILS[relativePath] || {};
+    const detectedArtworkType = relativePath.startsWith('graphic-design/') ? 'Graphic Design' : '3D Art';
+    const matchingDetails = Object.entries(ARTWORK_DETAILS).find(
+        ([detailsPath]) => normalizeArtworkFilename(detailsPath) === normalizeArtworkFilename(fileName)
+    );
+    const details = ARTWORK_DETAILS[relativePath] || (matchingDetails ? matchingDetails[1] : {});
+    const artworkType = details.artwork_type || detectedArtworkType;
 
     return {
         id: relativePath,
