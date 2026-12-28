@@ -1,0 +1,2 @@
+Drop Blender render images (.png, .jpg, .jpeg, or .webp) into this folder.
+Then add its details to src/data/artworkDetails.js. Rebuild and deploy to publish it.

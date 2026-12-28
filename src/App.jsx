@@ -23,8 +23,8 @@ const pageMetadata = {
     description: 'Explore web applications and programming projects by Promise Siafwiyo, including responsive websites, software, and digital tools.',
   },
   models: {
-    title: '3D Modelling & CGI Portfolio | Blaunx',
-    description: 'Explore 3D modelling and CGI artwork by Promise Siafwiyo, including digital renders, creative models, and visual projects.',
+    title: '3D Art & Graphic Design Portfolio | Blaunx',
+    description: 'Explore 3D artwork and graphic design by Promise Siafwiyo, including Blender renders and Photoshop compositions.',
   },
   music: {
     title: 'Music Production Portfolio | Blaunx',

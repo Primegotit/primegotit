@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
 import './ModelsPortfolio.css';
-import { MODELS_DATA } from './data/modelsData.js';
-import { FaYoutube, FaEye, FaTimes, FaExpand, FaCube, FaArrowLeft } from 'react-icons/fa';
+import './page5.css';
+import { ARTWORKS, ARTWORK_TYPES } from './data/artworkDetails.js';
+import { FaYoutube, FaEye, FaTimes, FaExpand, FaCube, FaPalette, FaArrowLeft } from 'react-icons/fa';
 
 function ModelBox({ model, onOpenLightbox }) {
+    const CategoryIcon = model.artwork_type === 'Graphic Design' ? FaPalette : FaCube;
+
     return (
         <div className="custom-model-box">
             {/* 3D Image Banner with Zoom Effect */}
@@ -15,7 +18,7 @@ function ModelBox({ model, onOpenLightbox }) {
                 <img 
                     src={model.image_src} 
                     alt={model.name} 
-                    className="custom-model-banner-img" 
+                    className={`custom-model-banner-img ${model.artwork_type === 'Graphic Design' ? 'artwork-image-contain' : ''}`}
                 />
                 
                 <div className="custom-model-overlay-gradient"></div>
@@ -23,7 +26,7 @@ function ModelBox({ model, onOpenLightbox }) {
                 <div className="custom-model-image-top">
                     {model.category && (
                         <span className="custom-model-category-tag">
-                            <FaCube style={{ marginRight: '4px', fontSize: '10px' }} />
+                        <CategoryIcon style={{ marginRight: '4px', fontSize: '10px' }} />
                             {model.category}
                         </span>
                     )}
@@ -32,13 +35,6 @@ function ModelBox({ model, onOpenLightbox }) {
                     </span>
                 </div>
 
-                <div className="custom-model-tech-stack">
-                    <ul>
-                        {model.software.map((tool, index) => (
-                            <li key={index}>{tool}</li>
-                        ))}
-                    </ul>
-                </div>
             </div>
 
             {/* Model Details Body */}
@@ -48,14 +44,12 @@ function ModelBox({ model, onOpenLightbox }) {
                     <div className="custom-model-heading-line"></div>
                     <img src="/blaunx-mark.png" className="custom-my-logo-small" alt="Blaunx logo" />
                 </div>
-                <br />
 
-                {model.slogan && <h4>{model.slogan}</h4>}
-                <p>{model.description}</p>
+                {model.description && <p>{model.description}</p>}
 
                 <div className="custom-model-visit-container">
                     <div className="custom-logo-with-line-con">
-                        <h5>{model.creation_date}</h5>
+                        {model.creation_date && <h5>{model.creation_date}</h5>}
                     </div>
 
                     <div className="custom-model-button-container">
@@ -73,7 +67,7 @@ function ModelBox({ model, onOpenLightbox }) {
                             onClick={() => onOpenLightbox(model)} 
                             className="custom-model-view-btn"
                         >
-                            Render <FaEye className="model-btn-icon-eye" />
+                            {model.artwork_type === 'Graphic Design' ? 'View' : 'Render'} <FaEye className="model-btn-icon-eye" />
                         </button>
                     </div>
                 </div>
@@ -84,6 +78,10 @@ function ModelBox({ model, onOpenLightbox }) {
 
 function ModelsPortfolio({ onBack }) {
     const [lightboxModel, setLightboxModel] = useState(null);
+    const [activeType, setActiveType] = useState('All');
+    const filteredArtworks = activeType === 'All'
+        ? ARTWORKS
+        : ARTWORKS.filter((artwork) => artwork.artwork_type === activeType);
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -121,7 +119,21 @@ function ModelsPortfolio({ onBack }) {
 
             <div id="page5-portfolio-wrapper">
                 <div id="page5-intro">
-                    <h3>All 3D Modelling & CGI Artworks</h3>
+                    <h3>3D Art &amp; Graphic Design</h3>
+                </div>
+
+                <div className="artwork-filters" role="group" aria-label="Filter artwork by type">
+                    {ARTWORK_TYPES.map((type) => (
+                        <button
+                            key={type}
+                            type="button"
+                            className="artwork-filter"
+                            aria-pressed={activeType === type}
+                            onClick={() => setActiveType(type)}
+                        >
+                            {type}
+                        </button>
+                    ))}
                 </div>
 
                 <div id="all-page5-container">
@@ -131,7 +143,7 @@ function ModelsPortfolio({ onBack }) {
                     {/* 2-Cards-Per-Row Grid of all 3D Models */}
                     <div id="all-models-box-container">
                         <div className="models-cards-grid">
-                            {MODELS_DATA.map((model) => (
+                            {filteredArtworks.map((model) => (
                                 <ModelBox 
                                     key={model.id} 
                                     model={model} 
@@ -179,12 +191,7 @@ function ModelsPortfolio({ onBack }) {
                                 <h2>{lightboxModel.name}</h2>
                                 <span className="lightbox-date">{lightboxModel.creation_date}</span>
                             </div>
-                            <p>{lightboxModel.description}</p>
-                            <div className="lightbox-tools">
-                                {lightboxModel.software.map((tool, i) => (
-                                    <span key={i} className="lightbox-tool-pill">{tool}</span>
-                                ))}
-                            </div>
+                            {lightboxModel.description && <p>{lightboxModel.description}</p>}
                         </div>
                     </div>
                 </div>

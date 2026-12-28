@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import './page5.css';
-import { MODELS_DATA } from './data/modelsData.js';
-import { FaYoutube, FaEye, FaTimes, FaExpand, FaCube } from 'react-icons/fa';
+import { ARTWORKS } from './data/artworkDetails.js';
+import { FaYoutube, FaEye, FaTimes, FaExpand, FaCube, FaPalette } from 'react-icons/fa';
 
 function ModelBox({ model, onOpenLightbox }) {
+    const CategoryIcon = model.artwork_type === 'Graphic Design' ? FaPalette : FaCube;
+
     return (
         <div className="custom-model-box">
             {/* 3D Image Banner with Zoom Effect */}
@@ -15,7 +17,7 @@ function ModelBox({ model, onOpenLightbox }) {
                 <img loading="lazy" 
                     src={model.image_src} 
                     alt={model.name} 
-                    className="custom-model-banner-img" 
+                    className={`custom-model-banner-img ${model.artwork_type === 'Graphic Design' ? 'artwork-image-contain' : ''}`}
                 />
                 
                 <div className="custom-model-overlay-gradient"></div>
@@ -23,7 +25,7 @@ function ModelBox({ model, onOpenLightbox }) {
                 <div className="custom-model-image-top">
                     {model.category && (
                         <span className="custom-model-category-tag">
-                            <FaCube style={{ marginRight: '4px', fontSize: '10px' }} />
+                        <CategoryIcon style={{ marginRight: '4px', fontSize: '10px' }} />
                             {model.category}
                         </span>
                     )}
@@ -32,13 +34,6 @@ function ModelBox({ model, onOpenLightbox }) {
                     </span>
                 </div>
 
-                <div className="custom-model-tech-stack">
-                    <ul>
-                        {model.software.map((tool, index) => (
-                            <li key={index}>{tool}</li>
-                        ))}
-                    </ul>
-                </div>
             </div>
 
             {/* Model Details Body */}
@@ -48,14 +43,12 @@ function ModelBox({ model, onOpenLightbox }) {
                     <div className="custom-model-heading-line"></div>
                     <img loading="lazy" src="/blaunx-mark.png" className="custom-my-logo-small" alt="Blaunx logo" />
                 </div>
-                <br />
 
-                {model.slogan && <h4>{model.slogan}</h4>}
-                <p>{model.description}</p>
+                {model.description && <p>{model.description}</p>}
 
                 <div className="custom-model-visit-container">
                     <div className="custom-logo-with-line-con">
-                        <h5>{model.creation_date}</h5>
+                        {model.creation_date && <h5>{model.creation_date}</h5>}
                     </div>
 
                     <div className="custom-model-button-container">
@@ -73,7 +66,7 @@ function ModelBox({ model, onOpenLightbox }) {
                             onClick={() => onOpenLightbox(model)} 
                             className="custom-model-view-btn"
                         >
-                            Render <FaEye className="model-btn-icon-eye" />
+                            {model.artwork_type === 'Graphic Design' ? 'View' : 'Render'} <FaEye className="model-btn-icon-eye" />
                         </button>
                     </div>
                 </div>
@@ -101,7 +94,7 @@ function VisitPortfolio({ onOpenModels }) {
                 <img src="/logo7.png" alt="" />
                 <img loading="lazy" src="/offiCIAL website1_logo.png" alt="" />
             </div>
-            <p>View 3D Modelling portfolio</p>
+            <p>View 3D art &amp; graphic design portfolio</p>
             <a href="#/3d-models" onClick={handleClick}>
                 View
             </a>
@@ -111,7 +104,15 @@ function VisitPortfolio({ onOpenModels }) {
 
 function Page5({ onOpenModels }) {
     const [lightboxModel, setLightboxModel] = useState(null);
-    const featuredModels = MODELS_DATA.slice(0, 4);
+    const featured3D = ARTWORKS.filter((artwork) => artwork.artwork_type === '3D Art').slice(0, 2);
+    const featuredGraphicDesign = ARTWORKS.filter((artwork) => artwork.artwork_type === 'Graphic Design').slice(0, 2);
+    const featuredModels = [
+        ...featured3D,
+        ...featuredGraphicDesign,
+        ...ARTWORKS
+            .filter((artwork) => artwork.artwork_type === '3D Art' && !featured3D.includes(artwork))
+            .slice(0, Math.max(0, 4 - featured3D.length - featuredGraphicDesign.length)),
+    ];
 
     return (
         <>
@@ -121,7 +122,7 @@ function Page5({ onOpenModels }) {
 
             <div id="page5">
                 <div id="page5-intro">
-                    <h3>3D Modelling</h3>
+                    <h3>3D Art &amp; Graphic Design</h3>
                 </div>
 
                 <div id="all-page5-container">
@@ -173,12 +174,7 @@ function Page5({ onOpenModels }) {
                                 <h2>{lightboxModel.name}</h2>
                                 <span className="lightbox-date">{lightboxModel.creation_date}</span>
                             </div>
-                            <p>{lightboxModel.description}</p>
-                            <div className="lightbox-tools">
-                                {lightboxModel.software.map((tool, i) => (
-                                    <span key={i} className="lightbox-tool-pill">{tool}</span>
-                                ))}
-                            </div>
+                            {lightboxModel.description && <p>{lightboxModel.description}</p>}
                         </div>
                     </div>
                 </div>

@@ -251,7 +251,7 @@ function Page1() {
                         <li><a href="#page4" className='hover-link' onClick={() => setMenuOpen(false)}>About me</a></li>
                         <li><a href="#page2" className='hover-link' onClick={() => setMenuOpen(false)}>Services</a></li>
                         <li><a href="#page3" className='hover-link' onClick={() => setMenuOpen(false)}>Projects</a></li>
-                        <li><a href="#page5" className='hover-link' onClick={() => setMenuOpen(false)}>3D Art</a></li>
+                        <li><a href="#page5" className='hover-link' onClick={() => setMenuOpen(false)}>3D Art &amp; Design</a></li>
                         <li><a href="#resume_page" className='hover-link' onClick={() => setMenuOpen(false)}>Achievements</a></li>
                         <li><a href="#contact" className='hover-link' onClick={() => setMenuOpen(false)}>Contact me</a></li>
                     </ul>
