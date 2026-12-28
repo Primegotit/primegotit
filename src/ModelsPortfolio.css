@@ -115,6 +115,31 @@
     width: 100%;
 }
 
+.artwork-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 20px 25px;
+}
+
+.artwork-filter {
+    padding: 8px 18px;
+    color: rgb(210, 210, 210);
+    background: rgb(24, 24, 24);
+    border: 1px solid rgb(80, 80, 80);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.artwork-filter:hover,
+.artwork-filter[aria-pressed="true"] {
+    color: black;
+    background: rgb(247, 99, 0);
+    border-color: rgb(247, 99, 0);
+}
+
 /* --------------------------------------------------------------------------
    BOTTOM RETURN BOX
    -------------------------------------------------------------------------- */

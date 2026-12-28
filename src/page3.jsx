@@ -20,29 +20,28 @@ function MyBox(Creation){
 
                         </div>
 
-                    <div id='web-image-tech-stack'>
-                        <ul>
-                            {Creation.tech1}
-                            {Creation.tech2}
-                            {Creation.tech3}
-                            {Creation.tech4}
-                            {Creation.tech5}
-                            {Creation.tech6}
-                            {Creation.tech7}
-
-
-
-                        </ul>
-                    </div>
+                    {(Creation.tech1 || Creation.tech2 || Creation.tech3 || Creation.tech4 || Creation.tech5 || Creation.tech6 || Creation.tech7) && (
+                        <div id='web-image-tech-stack'>
+                            <ul>
+                                {Creation.tech1}
+                                {Creation.tech2}
+                                {Creation.tech3}
+                                {Creation.tech4}
+                                {Creation.tech5}
+                                {Creation.tech6}
+                                {Creation.tech7}
+                            </ul>
+                        </div>
+                    )}
 
             
                 </div>
 
                 <div id='web-image-text'>
                     <div id='heading-con1'>
-                        <h1>{Creation.name}</h1>
+                        <h1 className={Creation.titleClassName}>{Creation.name}</h1>
                         <div id='heading-line'></div>
-                            <img loading="lazy" src={Creation.image_src} id='my-logo-small' />
+                            {Creation.image_src && <img loading="lazy" src={Creation.image_src} id='my-logo-small' alt="" />}
 
                     </div>
                     <br />
@@ -84,10 +83,10 @@ function VisitPortfolio({ onOpenWebsites }){
             <div id='view-portfolio-container'>
                 <div id='all-web-logos'>
 
-                    <img src="/primegotit logo green big 2.png" alt="" />
+                    <img src="/blaunx-mark.png" alt="" />
 
-                    <img src="/trackway.png" alt="" />
-                    <img src="/primegotit logo green big 3.png" alt="" />
+                    <img src="/princesmartmobileslogo.png" alt="" />
+                    <img src="/blaunx-mark.png" alt="" />
 
                     <img src="/POS system.png" alt="" />
 
@@ -168,20 +167,14 @@ function Page3({ onOpenWebsites }){
                                 site_url = "https://kostic.vercel.app/"
                             />
                             <MyBox 
-                                site_image = "linear-gradient(180deg,rgba(0, 0, 0, 0),rgba(0, 0, 0, 0), black), url(trackwaypic.png)"
-                                name="Trackway" 
+                                site_image = "linear-gradient(180deg,rgba(0, 0, 0, 0),rgba(0, 0, 0, 0), black), url(/princesmartmobiles.png)"
+                                name="Prince Tinashe Smartmobiles"
+                                titleClassName="smartmobiles-title"
+                                image_src="/princesmartmobileslogo.png"
                                 date="2026" 
-                                slogan="Where algorithms meet the road." 
-                                description="Plan, optimize and track your deliveries in seconds. 
-                                With real time apps and intelligent route calculation, Trackway gets you from Point A to Point B the fastest way possible."
-
-                                tech1 = {<li>VS Code</li>}
-                                tech2 = {<li>HTML</li>}
-                                tech3 = {<li>Javascript</li>}
-                                tech4 = {<li>Vite</li>}
-                                tech5 = {<li>React</li>}
-                                image_src = "/trackway.png"                        
-                                site_url = "https://trackwayapp.vercel.app/"
+                                slogan="Built for repairs, designed for speed."
+                                description="Prince Tinashe Smartmobiles is a phone repair shop run by two brothers at Cherutombo shops in Marondera, Zimbabwe. From LCD screen replacements to diagnostics, batteries, charging ports, protectors, and software fixes, it gives you upfront quotes and same-day turnarounds without the clutter."
+                                site_url="https://princesmartmobiles.vercel.app/"
                             />
                         </div>
 

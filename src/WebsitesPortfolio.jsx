@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import './WebsitesPortfolio.css';
 import { WEBSITES_DATA } from './data/websitesData.js';
 import { IoEnter } from 'react-icons/io5';
@@ -17,13 +17,15 @@ function WebsiteBox({ site }) {
                
                 </div>
 
-                <div className="custom-web-image-tech-stack">
-                    <ul>
-                        {site.techStack.map((tech, index) => (
-                            <li key={index}>{tech}</li>
-                        ))}
-                    </ul>
-                </div>
+                {site.techStack?.length > 0 && (
+                    <div className="custom-web-image-tech-stack">
+                        <ul>
+                            {site.techStack.map((tech, index) => (
+                                <li key={index}>{tech}</li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
             </div>
 
             <div className="custom-web-image-text">
@@ -55,14 +57,16 @@ function WebsiteBox({ site }) {
                                 Code <FaGithub />
                             </a>
                         )}
-                        <a 
-                            href={site.liveUrl} 
-                            target={site.liveUrl.startsWith('#') ? '_self' : '_blank'} 
-                            rel="noopener noreferrer" 
-                            className="custom-visit-button"
-                        >
-                            Visit <IoEnter className="custom-visit-button-image" />
-                        </a>
+                        {site.liveUrl && (
+                            <a
+                                href={site.liveUrl}
+                                target={site.liveUrl.startsWith('#') ? '_self' : '_blank'}
+                                rel="noopener noreferrer"
+                                className="custom-visit-button"
+                            >
+                                Visit <IoEnter className="custom-visit-button-image" />
+                            </a>
+                        )}
                     </div>
                 </div>
             </div>
@@ -93,8 +97,8 @@ function WebsitesPortfolio({ onBack }) {
             {/* Custom Navbar matching original site */}
             <nav id="portfolio-custom-nav">
                 <a href="#page1" onClick={handleBack} id="logo-section">
-                    <img src="/primegotit logo green big 3.png" alt="Prime Logo" />
-                    <h3>Prime</h3>
+                    <img src="/blaunx-mark.png" alt="Blaunx logo" />
+                    <h3>Blaunx</h3>
                 </a>
 
                 <div className="portfolio-nav-actions">

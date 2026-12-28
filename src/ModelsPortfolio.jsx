@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
 import './ModelsPortfolio.css';
-import { MODELS_DATA } from './data/modelsData.js';
-import { FaYoutube, FaEye, FaTimes, FaExpand, FaCube, FaArrowLeft } from 'react-icons/fa';
+import './page5.css';
+import { ARTWORKS, ARTWORK_TYPES } from './data/artworkDetails.js';
+import { FaYoutube, FaEye, FaTimes, FaExpand, FaCube, FaPalette, FaArrowLeft } from 'react-icons/fa';
 
 function ModelBox({ model, onOpenLightbox }) {
+    const CategoryIcon = model.artwork_type === 'Graphic Design' ? FaPalette : FaCube;
+
     return (
         <div className="custom-model-box">
             {/* 3D Image Banner with Zoom Effect */}
@@ -15,16 +18,17 @@ function ModelBox({ model, onOpenLightbox }) {
                 <img 
                     src={model.image_src} 
                     alt={model.name} 
-                    className="custom-model-banner-img" 
+                    className="custom-model-banner-img"
                 />
                 
                 <div className="custom-model-overlay-gradient"></div>
 
                 <div className="custom-model-image-top">
-                    {model.category && (
+                    {(model.artwork_type || model.category) && (
                         <span className="custom-model-category-tag">
-                            <FaCube style={{ marginRight: '4px', fontSize: '10px' }} />
-                            {model.category}
+                        <CategoryIcon style={{ marginRight: '4px', fontSize: '10px' }} />
+                            {model.artwork_type}
+                            {model.category && model.category !== model.artwork_type && ` · ${model.category}`}
                         </span>
                     )}
                     <span className="custom-model-expand-hint">
@@ -32,13 +36,6 @@ function ModelBox({ model, onOpenLightbox }) {
                     </span>
                 </div>
 
-                <div className="custom-model-tech-stack">
-                    <ul>
-                        {model.software.map((tool, index) => (
-                            <li key={index}>{tool}</li>
-                        ))}
-                    </ul>
-                </div>
             </div>
 
             {/* Model Details Body */}
@@ -46,16 +43,14 @@ function ModelBox({ model, onOpenLightbox }) {
                 <div className="custom-model-heading-con1">
                     <h1>{model.name}</h1>
                     <div className="custom-model-heading-line"></div>
-                    <img src="/primegotit logo green big 3.png" className="custom-my-logo-small" alt="" />
+                    <img src="/blaunx-mark.png" className="custom-my-logo-small" alt="Blaunx logo" />
                 </div>
-                <br />
 
-                {model.slogan && <h4>{model.slogan}</h4>}
-                <p>{model.description}</p>
+                {model.description && <p>{model.description}</p>}
 
                 <div className="custom-model-visit-container">
                     <div className="custom-logo-with-line-con">
-                        <h5>{model.creation_date}</h5>
+                        {model.creation_date && <h5>{model.creation_date}</h5>}
                     </div>
 
                     <div className="custom-model-button-container">
@@ -73,7 +68,7 @@ function ModelBox({ model, onOpenLightbox }) {
                             onClick={() => onOpenLightbox(model)} 
                             className="custom-model-view-btn"
                         >
-                            Render <FaEye className="model-btn-icon-eye" />
+                            {model.artwork_type === 'Graphic Design' ? 'View' : 'Render'} <FaEye className="model-btn-icon-eye" />
                         </button>
                     </div>
                 </div>
@@ -84,6 +79,11 @@ function ModelBox({ model, onOpenLightbox }) {
 
 function ModelsPortfolio({ onBack }) {
     const [lightboxModel, setLightboxModel] = useState(null);
+    const [lightboxZoom, setLightboxZoom] = useState(1);
+    const [activeType, setActiveType] = useState('All');
+    const filteredArtworks = activeType === 'All'
+        ? ARTWORKS
+        : ARTWORKS.filter((artwork) => artwork.artwork_type === activeType);
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -97,6 +97,16 @@ function ModelsPortfolio({ onBack }) {
         }
     };
 
+    const openLightbox = (model) => {
+        setLightboxZoom(1);
+        setLightboxModel(model);
+    };
+
+    const closeLightbox = () => {
+        setLightboxModel(null);
+        setLightboxZoom(1);
+    };
+
     return (
         <div id="models-portfolio-page">
             {/* Background Video */}
@@ -107,8 +117,8 @@ function ModelsPortfolio({ onBack }) {
             {/* Custom Top Navigation Bar */}
             <nav id="portfolio-custom-nav">
                 <a href="#page1" onClick={handleBack} id="logo-section">
-                    <img src="/primegotit logo green big 3.png" alt="Prime Logo" />
-                    <h3>Prime</h3>
+                    <img src="/blaunx-mark.png" alt="Blaunx logo" />
+                    <h3>Blaunx</h3>
                 </a>
 
                 <div className="portfolio-nav-actions">
@@ -121,7 +131,21 @@ function ModelsPortfolio({ onBack }) {
 
             <div id="page5-portfolio-wrapper">
                 <div id="page5-intro">
-                    <h3>All 3D Modelling & CGI Artworks</h3>
+                    <h3>3D Art &amp; Graphic Design</h3>
+                </div>
+
+                <div className="artwork-filters" role="group" aria-label="Filter artwork by type">
+                    {ARTWORK_TYPES.map((type) => (
+                        <button
+                            key={type}
+                            type="button"
+                            className="artwork-filter"
+                            aria-pressed={activeType === type}
+                            onClick={() => setActiveType(type)}
+                        >
+                            {type}
+                        </button>
+                    ))}
                 </div>
 
                 <div id="all-page5-container">
@@ -131,11 +155,11 @@ function ModelsPortfolio({ onBack }) {
                     {/* 2-Cards-Per-Row Grid of all 3D Models */}
                     <div id="all-models-box-container">
                         <div className="models-cards-grid">
-                            {MODELS_DATA.map((model) => (
+                            {filteredArtworks.map((model) => (
                                 <ModelBox 
                                     key={model.id} 
                                     model={model} 
-                                    onOpenLightbox={(m) => setLightboxModel(m)} 
+                                    onOpenLightbox={openLightbox}
                                 />
                             ))}
                         </div>
@@ -153,38 +177,66 @@ function ModelsPortfolio({ onBack }) {
 
             {/* Modern High-Res Lightbox Modal with Zoom/Fade Animations */}
             {lightboxModel && (
-                <div className="model-lightbox-overlay" onClick={() => setLightboxModel(null)}>
+                <div className="model-lightbox-overlay" onClick={closeLightbox}>
                     <div 
                         className="model-lightbox-content" 
                         onClick={(e) => e.stopPropagation()}
                     >
                         <button 
                             className="model-lightbox-close-btn"
-                            onClick={() => setLightboxModel(null)}
+                            onClick={closeLightbox}
                             aria-label="Close Preview"
                         >
                             <FaTimes />
                         </button>
+
+                        <div className="model-lightbox-zoom-controls" role="group" aria-label="Image zoom controls">
+                            <button
+                                type="button"
+                                className="model-lightbox-zoom-btn"
+                                onClick={() => setLightboxZoom((zoom) => Math.max(1, zoom - 0.25))}
+                                disabled={lightboxZoom <= 1}
+                                aria-label="Zoom out"
+                            >
+                                -
+                            </button>
+                            <output className="model-lightbox-zoom-level" aria-live="polite">
+                                {Math.round(lightboxZoom * 100)}%
+                            </output>
+                            <button
+                                type="button"
+                                className="model-lightbox-zoom-btn"
+                                onClick={() => setLightboxZoom((zoom) => Math.min(4, zoom + 0.25))}
+                                disabled={lightboxZoom >= 4}
+                                aria-label="Zoom in"
+                            >
+                                +
+                            </button>
+                            <button
+                                type="button"
+                                className="model-lightbox-zoom-reset"
+                                onClick={() => setLightboxZoom(1)}
+                                disabled={lightboxZoom === 1}
+                            >
+                                Reset
+                            </button>
+                        </div>
 
                         <div className="model-lightbox-img-wrapper">
                             <img 
                                 src={lightboxModel.image_src} 
                                 alt={lightboxModel.name} 
                                 className="model-lightbox-img" 
+                                style={{ transform: `scale(${lightboxZoom})` }}
                             />
                         </div>
 
                         <div className="model-lightbox-caption">
                             <div className="lightbox-title-row">
                                 <h2>{lightboxModel.name}</h2>
-                                <span className="lightbox-date">{lightboxModel.creation_date}</span>
+                                {lightboxModel.creation_date && <span className="lightbox-date">{lightboxModel.creation_date}</span>}
                             </div>
-                            <p>{lightboxModel.description}</p>
-                            <div className="lightbox-tools">
-                                {lightboxModel.software.map((tool, i) => (
-                                    <span key={i} className="lightbox-tool-pill">{tool}</span>
-                                ))}
-                            </div>
+                            {lightboxModel.description && <p>{lightboxModel.description}</p>}
                         </div>
                     </div>
                 </div>

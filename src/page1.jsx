@@ -244,14 +244,14 @@ function Page1() {
                 
 
                 <nav>
-                    <a href="#page1" id='logo-section'><img src="/primegotit logo green big 3.png" alt="Prime Logo" /><h3>Prime</h3></a>
+                    <a href="#page1" id='logo-section'><img src="/blaunx-mark.png" alt="Blaunx logo" /><h3>Blaunx</h3></a>
 
                     <ul className={menuOpen ? 'nav-active' : ''}>
                         <li><a href="#page1" className='hover-link' onClick={() => setMenuOpen(false)}>Home</a></li>
                         <li><a href="#page4" className='hover-link' onClick={() => setMenuOpen(false)}>About me</a></li>
                         <li><a href="#page2" className='hover-link' onClick={() => setMenuOpen(false)}>Services</a></li>
                         <li><a href="#page3" className='hover-link' onClick={() => setMenuOpen(false)}>Projects</a></li>
-                        <li><a href="#page5" className='hover-link' onClick={() => setMenuOpen(false)}>3D Art</a></li>
+                        <li><a href="#page5" className='hover-link' onClick={() => setMenuOpen(false)}>3D Art &amp; Design</a></li>
                         <li><a href="#resume_page" className='hover-link' onClick={() => setMenuOpen(false)}>Achievements</a></li>
                         <li><a href="#contact" className='hover-link' onClick={() => setMenuOpen(false)}>Contact me</a></li>
                     </ul>
@@ -297,10 +297,10 @@ function Page1() {
                                     {/* <a href="#" id='view-work-btn' >View my work <TiArrowRightThick style={{color: 'white', marginLeft: '10px', width: '35px', height: '35px'}}/></a> */}
                                     <a href="#" id='view-work-btn' >  
                                         <div id='about-logos-container'>
-                                            <img src="/primegotit logo green big 2.png" id='text-arrows' alt="primegotit logo" />
+                                            <img src="/blaunx-mark.png" id='text-arrows' alt="Blaunx logo" />
                                             <div id='logos-line'></div>
 
-                                            <img src="/primegotit logo green big 2.png" id='text-arrows' alt="" />
+                                            <img src="/blaunx-mark.png" id='text-arrows' alt="" />
 
                                         </div>
                                     </a>

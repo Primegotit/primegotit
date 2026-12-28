@@ -236,6 +236,11 @@
 
 }
 
+#web-image-text #heading-con1 h1.smartmobiles-title {
+    white-space: nowrap;
+    font-size: clamp(0.8rem, 3.4vw, 1.8rem);
+}
+
 #heading-line{
        background:linear-gradient(-90deg,  rgba(0, 0, 0, 0) ,  rgb(17, 192, 17), rgba(0, 0, 0, 0));
        background:linear-gradient(-90deg,  rgba(0, 0, 0, 0) ,  rgb(202, 202, 202), rgba(0, 0, 0, 0));
@@ -426,7 +431,7 @@
 
 #page3-line{
   width: 8px;
-  height: 200vh; 
+  align-self: stretch;
   border-radius: 20px;
   background:linear-gradient(180deg,  rgba(0, 0, 0, 0),  rgba(207, 86, 4, 0.075), rgb(247, 99, 0), rgb(255, 0, 0));
   animation: page-line linear;

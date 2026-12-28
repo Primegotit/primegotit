@@ -32,13 +32,14 @@ function Footer() {
         { label: 'About Me', href: '#page4' },
         { label: 'Technical Skills', href: '#page2' },
         { label: 'Web Projects', href: '#page3' },
-        { label: '3D Modelling', href: '#page5' },
+        { label: '3D Art & Graphic Design', href: '#page5' },
         { label: 'Music Production', href: '#page6' },
         { label: 'Achievements', href: '#resume_page' },
         { label: 'Contact Me', href: '#contact' },
     ];
 
     const projectLinks = [
+        { name: 'Prince Tinashe Smartmobiles', url: 'https://princesmartmobiles.vercel.app/', desc: 'Phone Repairs & Diagnostics' },
         { name: 'Kostic POS', url: 'https://kostic.vercel.app/', desc: 'Smart POS System' },
         { name: 'Trackway App', url: 'https://trackwayapp.vercel.app/', desc: 'Route & Delivery Optimization' },
         { name: 'Pixel Pyre Tech', url: 'https://www.pixelpyre-tech.co.zw/', desc: 'Creative Tech Partner' },
@@ -71,13 +72,14 @@ function Footer() {
                     <div className="footer-col" id="footer-brand-col">
                         <div id="footer-brand-header">
                             <img 
-                                src="/primegotit logo green big 3.png" 
-                                alt="PrimeGotit Logo" 
+                                src="/blaunx-wordmark.png"
+                                alt="Blaunx"
                                 id="footer-brand-logo" 
+                                loading="lazy"
                             />
                             <div>
                                 <h3 id="footer-brand-name" className="gradient-text">Promise Siafwiyo</h3>
-                                <span id="footer-brand-tagline">Prime • PrimeGotit</span>
+                                <span id="footer-brand-tagline">Blaunx • Digital Portfolio</span>
                             </div>
                         </div>
 
@@ -183,7 +185,7 @@ function Footer() {
                 {/* Bottom Bar */}
                 <div id="footer-bottom-bar">
                     <div id="footer-copyright">
-                        © {new Date().getFullYear()} <span className="highlight-text">Promise Siafwiyo</span> (PrimeGotit). All rights reserved.
+                        © {new Date().getFullYear()} <span className="highlight-text">Blaunx</span> (Promise Siafwiyo AKA Primegotit). All rights reserved.
                     </div>
 
 
